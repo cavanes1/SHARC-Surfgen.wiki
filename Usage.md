@@ -1,6 +1,6 @@
 I use the following procedure:
 
-1. Use wigner.py by running `python /home/cavanes1/sharc/bin/wigner.py molden.freq -n 100`
+1. Use wigner.py by running `python $SHARC/wigner.py sharc-main/molden.freq -n 100`
 2. Compile sharc-surfgen without the electric field. This step must be performed now if using energy bins. Otherwise, you can wait until step 5.
 3. Make sure to `chmod +x sharc-surfgen.x`
 4. Run geninp.py using `./geninp.sh`

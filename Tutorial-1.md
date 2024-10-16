@@ -23,7 +23,7 @@ The command you needed (probably) are:
 ```
 cd sharc-main/inp
 
-#change the initial conditions here
+#change the initial conditions here to random [0.1 to 1]
 vi geninp.f90
 
 ./geninp.sh
@@ -31,10 +31,11 @@ vi geninp.f90
 #go back to sharc-main
 cd ..
 
-#change the number of trajectory here
+#change the number of trajectory here to the number of initial conditions in the first step
 vi run.sh
 
 #change the run time of slurm script here
+ml intel/2020.1
 vi submit.sl
 
 sbatch submit.sl

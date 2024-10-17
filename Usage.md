@@ -1,11 +1,12 @@
 I use the following procedure:
 
-1. Use wigner.py by running `python $SHARC/wigner.py sharc-main/molden.freq -n 100`
-2. Compile sharc-surfgen without the electric field. This step must be performed now if using energy bins. Otherwise, you can wait until step 5.
-3. Make sure to `chmod +x sharc-surfgen/surfgen.x sharc-surfgen/dip.x sharc-surfgen/qm.x sharc-main/run.sh sharc-main/QM/runQM.sh sharc-main/QM/inQM.sh`
-4. Run geninp.py using `./geninp.sh`
-5. If using an electric field, compile sharc-surfgen with the field enabled
-6. Submit run.sh with `./submit.sl` or `python parallel.py` in order to run SHARC
+1. Use wigner.py by running `python $SHARC/wigner.py sharc-main/molden.freq -n 5000` (you may need more than 5000)
+2. Load the needed module `ml intel/2020.1` and compile in sharc-surfgen without the electric field with `make`. This step must be performed now if using energy bins. Otherwise, you can wait until step 6.
+3. Make sure to `chmod +x sharc-surfgen/surfgen.x sharc-surfgen/dip.x sharc-surfgen/qm.x sharc-main/run.sh sharc-main/QM/runQM.sh sharc-main/QM/inQM.sh` if these do not already have executable permissions
+5. Edit geninp.py as needed `vi geninp.py`
+4. Run geninp.py using `sbatch geninp.sl`
+6. If using an electric field, compile sharc-surfgen with the field enabled
+7. Submit run.sh with `sbatch submit.sl` or `python parallel.py` in order to run SHARC
 
 geninp.py does the following:
 1. Read initconds then move it out of directory

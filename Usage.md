@@ -7,6 +7,7 @@ I use the following procedure:
 4. Run geninp.py using `sbatch geninp.sl`
 6. If using an electric field, compile sharc-surfgen with the field enabled
 7. Submit run.sh with `sbatch submit.sl` or `python parallel.py` in order to run SHARC
+8. Perform analysis using the tools in the trajdata directory
 
 geninp.py does the following:
 1. Read initconds then move it out of directory
@@ -14,3 +15,5 @@ geninp.py does the following:
 3. Run sharc-surfgen.x with inQM.sh
 4. Read QM.out
 5. Write inputs to trajdata
+
+To clear up space after data is collected, delete the QM directories, e.g., `rm -r .../trajdata/traj*/QM`
